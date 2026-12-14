@@ -1,0 +1,71 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "_managed_by": "memanto",
+            "type": "command",
+            "command": "/Users/kmhurchla/.local/share/uv/tools/memanto/bin/python",
+            "args": [
+              "/Users/kmhurchla/.local/share/uv/tools/memanto/lib/python3.15/site-packages/memanto/cli/connect/assets/hooks/session_start.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "_managed_by": "memanto",
+            "type": "command",
+            "command": "/Users/kmhurchla/.local/share/uv/tools/memanto/bin/python",
+            "args": [
+              "-m",
+              "memanto",
+              "memory",
+              "sync",
+              "--project-dir",
+              "/Users/kmhurchla/werk/creative-memory-agent"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "_managed_by": "memanto",
+            "type": "command",
+            "if": "Bash(memanto *)",
+            "command": "/Users/kmhurchla/.local/share/uv/tools/memanto/bin/python",
+            "args": [
+              "/Users/kmhurchla/.local/share/uv/tools/memanto/lib/python3.15/site-packages/memanto/cli/connect/assets/hooks/notify.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__memanto__.*",
+        "hooks": [
+          {
+            "_managed_by": "memanto",
+            "type": "command",
+            "command": "/Users/kmhurchla/.local/share/uv/tools/memanto/bin/python",
+            "args": [
+              "/Users/kmhurchla/.local/share/uv/tools/memanto/lib/python3.15/site-packages/memanto/cli/connect/assets/hooks/notify.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
